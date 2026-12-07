@@ -1,0 +1,14 @@
+s = input("Введите список чисел через пробел: ")
+nums = list(map(int, s.split()))
+min_abs = min(nums, key=abs)
+idx_zero = nums.index(0) if 0 in nums else -1
+if idx_zero != -1:
+    sum_after_zero = sum(abs(x) for x in nums[idx_zero + 1:])
+else:
+    sum_after_zero = 0
+even_idx = nums[::2]
+odd_idx = nums[1::2]
+result = even_idx + odd_idx
+print("Наименьший модуль:", abs(min_abs))
+print("Сумма после первого нуля:", sum_after_zero)
+print("Преобразованный список:", result)

@@ -1,0 +1,8 @@
+s = input("Введите список чисел через пробел: ")
+target = int(input("Введите искомое число: "))
+nums = list(map(int, s.split()))
+indices = []
+for i in range(len(nums)):
+    if nums[i] == target:
+        indices.append(i)
+print("Индексы:", indices if indices else "Элемент не найден")
